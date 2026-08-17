@@ -1,0 +1,10 @@
+{
+  "account_email": null,
+  "week_start": "monday",
+  "config_dirs": ["~/.claude"],
+  "notifier": "terminal-notifier",
+  "notifications_enabled": true,
+  "notify_windows": ["hour", "day", "week", "month"],
+  "menubar_metric": "day",
+  "pricing": {}
+}

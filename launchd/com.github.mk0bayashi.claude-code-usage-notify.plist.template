@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Template. install.sh substitutes __LABEL__, __SCRIPT__ and __HOME__.
+  Do not install this file directly; run ./install.sh instead.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>__LABEL__</string>
+
+    <!--
+      Use the system python (/usr/bin/python3) rather than a pyenv/asdf shim:
+      launchd does not inherit the interactive shell's PATH, and a version
+      switch in a version manager would otherwise silently break the job.
+      The script depends only on the standard library.
+    -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>__SCRIPT__</string>
+    </array>
+
+    <!--
+      Run at the top of every hour. While the Mac is asleep or powered off the
+      job does not fire; launchd runs it once after wake/boot (a single
+      catch-up, not one run per missed hour).
+    -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+        <key>HOME</key>
+        <string>__HOME__</string>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>__HOME__/Library/Logs/claude-code-usage-notify.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/Library/Logs/claude-code-usage-notify.err.log</string>
+</dict>
+</plist>
